@@ -332,6 +332,7 @@ jobs:
 
   pytest:
     name: Validator unit tests
+    if: github.repository == 'Interested-Deving-1896/fork-sync-all'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -383,6 +384,7 @@ jobs:
 
   lint-yaml:
     name: Lint YAML config files
+    if: github.repository == 'Interested-Deving-1896/fork-sync-all'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
