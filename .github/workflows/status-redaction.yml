@@ -1,0 +1,36 @@
+name: Status credential redaction
+
+"on":
+  pull_request:
+    paths:
+      - "src/krill/components/information.tsx"
+      - "test/status-redaction.test.mjs"
+      - ".github/workflows/status-redaction.yml"
+  push:
+    branches:
+      - all-features
+      - master
+    paths:
+      - "src/krill/components/information.tsx"
+      - "test/status-redaction.test.mjs"
+      - ".github/workflows/status-redaction.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: status-redaction-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run dependency-free credential redaction regression
+        run: node --test test/status-redaction.test.mjs
