@@ -42,13 +42,6 @@ export default async function information(verbose = false): Promise<void> {
         </Box>
     )
 
-    const Live = () => (
-        <Box borderStyle="round" marginRight={2}>
-            <Box marginRight={2}><Text>live user/passwd: <Text color="cyan">{settings.config.user_opt}/{settings.config.user_opt_passwd}</Text></Text></Box>
-            <Box marginRight={2}><Text>root passwd: <Text color="cyan">{settings.config.root_passwd}</Text></Text></Box>
-        </Box>
-    )
-
     /**
      * getOsRelease
      */
@@ -188,7 +181,6 @@ export default async function information(verbose = false): Promise<void> {
         <>
             <Title />
             <Box >
-                <Live />
                 <Nest />
                 <Boot />
             </Box>
